@@ -1,0 +1,62 @@
+[
+  {
+    "id": "git_001",
+    "question": "Which command stages only modified and deleted tracked files, ignoring untracked files?",
+    "choices": [
+      "git add .",
+      "git add -u",
+      "git add -N",
+      "git commit -n"
+    ],
+    "answer": 1,
+    "explanation": "`git add -u` (`--update`) stages modifications and deletions for already-tracked files without adding new untracked files."
+  },
+  {
+    "id": "git_002",
+    "question": "What is the safest way to undo a commit that has already been pushed to a shared `main` branch?",
+    "choices": [
+      "git reset --hard HEAD~1 && git push -f",
+      "git revert <commit>",
+      "git rebase -i HEAD~2",
+      "git checkout -- ."
+    ],
+    "answer": 1,
+    "explanation": "`git revert` creates a new commit that inverts the changes without rewriting shared commit history."
+  },
+  {
+    "id": "git_003",
+    "question": "What does `git fetch` do compared to `git pull`?",
+    "choices": [
+      "Downloads remote commits and immediately merges them",
+      "Downloads remote refs and objects without modifying your working tree or current branch",
+      "Deletes stale local branches automatically",
+      "Pushes local tags to origin"
+    ],
+    "answer": 1,
+    "explanation": "`git fetch` updates remote-tracking branches (like `origin/main`) safely without touching your checked-out branch."
+  },
+  {
+    "id": "git_004",
+    "question": "Which command moves the current branch's commits onto the tip of `main`?",
+    "choices": [
+      "git cherry-pick main",
+      "git rebase main",
+      "git merge --squash main",
+      "git reset --soft main"
+    ],
+    "answer": 1,
+    "explanation": "`git rebase main` replays your current branch's commits sequentially on top of `main`."
+  },
+  {
+    "id": "git_005",
+    "question": "Where does Git store staged changes before they are committed?",
+    "choices": [
+      "In the reflog",
+      "In the index (staging area)",
+      "In HEAD~1",
+      "In .git/hooks"
+    ],
+    "answer": 1,
+    "explanation": "The Git index (`.git/index`) holds the snapshot that will become the next commit."
+  }
+]

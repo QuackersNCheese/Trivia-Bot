@@ -1,0 +1,62 @@
+[
+  {
+    "id": "javascript_001",
+    "question": "What does `typeof null` evaluate to in JavaScript?",
+    "choices": [
+      "'null'",
+      "'undefined'",
+      "'object'",
+      "'boolean'"
+    ],
+    "answer": 2,
+    "explanation": "Due to a legacy quirk in JavaScript's original implementation, `typeof null` returns `'object'`."
+  },
+  {
+    "id": "javascript_002",
+    "question": "Which queue has higher priority in the JavaScript event loop?",
+    "choices": [
+      "Macrotask queue (setTimeout)",
+      "Microtask queue (Promise.then)",
+      "They execute in random order",
+      "Rendering callback queue"
+    ],
+    "answer": 1,
+    "explanation": "The event loop drains the entire microtask queue (`Promise` callbacks, `queueMicrotask`) before taking the next macrotask."
+  },
+  {
+    "id": "javascript_003",
+    "question": "What is a closure in JavaScript?",
+    "choices": [
+      "A syntax error when missing a brace",
+      "A function bundled with references to its surrounding lexical scope",
+      "A method to freeze an object",
+      "A private class field"
+    ],
+    "answer": 1,
+    "explanation": "Closures allow an inner function to retain access to variables from an outer function even after the outer function has returned."
+  },
+  {
+    "id": "javascript_004",
+    "question": "What does `Array.prototype.map()` return?",
+    "choices": [
+      "The mutated original array",
+      "A new array containing the results of calling a callback on every element",
+      "The first element matching a predicate",
+      "Undefined"
+    ],
+    "answer": 1,
+    "explanation": "`map()` transforms each element without mutating the source array and returns a new array of the same length."
+  },
+  {
+    "id": "javascript_005",
+    "question": "What is the difference between `===` and `==` in JavaScript?",
+    "choices": [
+      "`===` performs type coercion; `==` does not",
+      "`===` checks both value and type without coercion; `==` coerces types",
+      "They are identical in ES6+",
+      "`===` only works on primitives"
+    ],
+    "answer": 1,
+    "explanation": "Strict equality (`===`) returns false if operands have different types, avoiding unexpected coercion rules."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dsa_001",
+    "question": "What is the worst-case time complexity of binary search on a sorted array of `n` elements?",
+    "choices": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": 1,
+    "explanation": "Each comparison halves the remaining search space, taking at most log2(n) steps."
+  },
+  {
+    "id": "dsa_002",
+    "question": "Which data structure is used by Breadth-First Search (BFS) to track vertices to visit next?",
+    "choices": [
+      "Stack (LIFO)",
+      "Queue (FIFO)",
+      "Priority Queue",
+      "Disjoint Set"
+    ],
+    "answer": 1,
+    "explanation": "BFS explores neighbors level-by-level using a First-In, First-Out queue."
+  },
+  {
+    "id": "dsa_003",
+    "question": "Which sorting algorithm has O(n log n) worst-case time complexity and is stable?",
+    "choices": [
+      "Quick Sort",
+      "Merge Sort",
+      "Selection Sort",
+      "Heap Sort"
+    ],
+    "answer": 1,
+    "explanation": "Merge Sort guarantees O(n log n) time in all cases and preserves the relative order of equal elements."
+  },
+  {
+    "id": "dsa_004",
+    "question": "What happens in a hash table when two distinct keys hash to the same bucket index?",
+    "choices": [
+      "A stack overflow",
+      "A hash collision, resolved via chaining or open addressing",
+      "The older key is silently deleted",
+      "The hash table converts into a binary tree automatically"
+    ],
+    "answer": 1,
+    "explanation": "Collisions are normal and handled using linked buckets (separate chaining) or probing sequences (open addressing)."
+  },
+  {
+    "id": "dsa_005",
+    "question": "In a Binary Search Tree (BST), which traversal visits nodes in ascending sorted order?",
+    "choices": [
+      "Pre-order",
+      "In-order",
+      "Post-order",
+      "Level-order"
+    ],
+    "answer": 1,
+    "explanation": "In-order traversal visits Left -> Root -> Right, yielding keys in non-decreasing order."
+  }
+]

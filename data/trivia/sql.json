@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sql_001",
+    "question": "Which SQL clause filters rows *after* `GROUP BY` aggregation has been performed?",
+    "choices": [
+      "WHERE",
+      "HAVING",
+      "ORDER BY",
+      "DISTINCT"
+    ],
+    "answer": 1,
+    "explanation": "`WHERE` filters individual rows before grouping; `HAVING` filters aggregated groups."
+  },
+  {
+    "id": "sql_002",
+    "question": "What does a `LEFT JOIN` return when there is no matching row in the right table?",
+    "choices": [
+      "It omits the left row",
+      "It returns the left row with NULLs for the right table's columns",
+      "It raises a foreign key error",
+      "It duplicates the previous matched row"
+    ],
+    "answer": 1,
+    "explanation": "`LEFT JOIN` preserves all rows from the left table and fills unmatched right columns with `NULL`."
+  },
+  {
+    "id": "sql_003",
+    "question": "Which ACID property guarantees that committed changes survive a power loss or crash?",
+    "choices": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": 3,
+    "explanation": "Durability ensures once a transaction commits, its state is persisted to non-volatile storage."
+  },
+  {
+    "id": "sql_004",
+    "question": "What is the primary trade-off of adding many indexes to a heavily written SQL table?",
+    "choices": [
+      "SELECT queries become slower",
+      "INSERT, UPDATE, and DELETE operations become slower because indexes must also be updated",
+      "Primary keys stop working",
+      "Transactions lose isolation"
+    ],
+    "answer": 1,
+    "explanation": "Indexes speed up reads (`SELECT`), but every write must maintain the extra B-tree/index structures."
+  },
+  {
+    "id": "sql_005",
+    "question": "Which constraint ensures every value in a column is unique and not NULL?",
+    "choices": [
+      "CHECK",
+      "DEFAULT",
+      "PRIMARY KEY",
+      "FOREIGN KEY"
+    ],
+    "answer": 2,
+    "explanation": "A `PRIMARY KEY` enforces both uniqueness and non-nullability for row identification."
+  }
+]

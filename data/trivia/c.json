@@ -1,0 +1,62 @@
+[
+  {
+    "id": "c_001",
+    "question": "Which C standard library function allocates zero-initialized memory on the heap?",
+    "choices": [
+      "malloc()",
+      "calloc()",
+      "realloc()",
+      "alloca()"
+    ],
+    "answer": 1,
+    "explanation": "`calloc(count, size)` allocates heap memory and initializes all bytes to zero, unlike `malloc()`."
+  },
+  {
+    "id": "c_002",
+    "question": "What is a dangling pointer in C?",
+    "choices": [
+      "A pointer initialized to NULL",
+      "A pointer referencing memory that has already been freed or gone out of scope",
+      "A pointer to a function",
+      "A void pointer"
+    ],
+    "answer": 1,
+    "explanation": "Dereferencing a dangling pointer leads to undefined behavior because the underlying memory is no longer valid."
+  },
+  {
+    "id": "c_003",
+    "question": "Why must C strings end with a null terminator (`'\\0'`)?",
+    "choices": [
+      "To encrypt the string",
+      "So functions like `strlen()` and `printf()` know where the string ends in memory",
+      "To align structs to 8 bytes",
+      "Because `char` is unsigned"
+    ],
+    "answer": 1,
+    "explanation": "C arrays do not store their length, so `'\\0'` marks the end of a character sequence."
+  },
+  {
+    "id": "c_004",
+    "question": "Where are local non-static variables inside a C function typically stored?",
+    "choices": [
+      "On the heap",
+      "On the call stack",
+      "In the BSS segment",
+      "In read-only ROM"
+    ],
+    "answer": 1,
+    "explanation": "Local variables live in the function's stack frame and are automatically reclaimed when the function returns."
+  },
+  {
+    "id": "c_005",
+    "question": "What does the `&` operator do when applied to a variable `x` in C?",
+    "choices": [
+      "Dereferences `x`",
+      "Evaluates to the memory address of `x`",
+      "Performs a logical AND",
+      "Frees `x`"
+    ],
+    "answer": 1,
+    "explanation": "The unary address-of operator `&x` yields a pointer to `x`'s location in memory."
+  }
+]

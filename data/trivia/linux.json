@@ -1,0 +1,62 @@
+[
+  {
+    "id": "linux_001",
+    "question": "What octal permission value corresponds to `-rwxr-xr--`?",
+    "choices": [
+      "754",
+      "644",
+      "755",
+      "764"
+    ],
+    "answer": 0,
+    "explanation": "Owner: rwx = 4+2+1 = 7; Group: r-x = 4+0+1 = 5; Others: r-- = 4+0+0 = 4 -> 754."
+  },
+  {
+    "id": "linux_002",
+    "question": "Which shell operator redirects `stderr` (file descriptor 2) to the same destination as `stdout`?",
+    "choices": [
+      "2>&1",
+      "1>&2",
+      "|&",
+      "2>>1"
+    ],
+    "answer": 0,
+    "explanation": "`2>&1` duplicates file descriptor 1 (`stdout`) onto file descriptor 2 (`stderr`)."
+  },
+  {
+    "id": "linux_003",
+    "question": "Which signal is sent by `kill -9 <pid>` and cannot be caught or ignored by a process?",
+    "choices": [
+      "SIGTERM",
+      "SIGINT",
+      "SIGKILL",
+      "SIGHUP"
+    ],
+    "answer": 2,
+    "explanation": "Signal 9 is `SIGKILL`, which forces the kernel to terminate the process immediately."
+  },
+  {
+    "id": "linux_004",
+    "question": "Which command searches recursively for the string `TODO` inside `./src` with line numbers?",
+    "choices": [
+      "grep -rn 'TODO' ./src",
+      "find ./src -name 'TODO'",
+      "sed -n 'TODO' ./src",
+      "awk '/TODO/' ./src"
+    ],
+    "answer": 0,
+    "explanation": "`-r` searches directories recursively and `-n` prefixes each matching line with its line number."
+  },
+  {
+    "id": "linux_005",
+    "question": "In Linux, what does the `|` (pipe) operator connect?",
+    "choices": [
+      "A file on disk to a environment variable",
+      "The stdout of the left command to the stdin of the right command",
+      "Two background daemons via TCP",
+      "Stderr of the right command to stdin of the left"
+    ],
+    "answer": 1,
+    "explanation": "Pipes stream standard output from one process directly into the standard input of the next."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "http_001",
+    "question": "Which HTTP status code indicates the client must authenticate itself to get the requested response?",
+    "choices": [
+      "400 Bad Request",
+      "401 Unauthorized",
+      "403 Forbidden",
+      "404 Not Found"
+    ],
+    "answer": 1,
+    "explanation": "401 means unauthenticated (missing/invalid credentials), whereas 403 means authenticated but lacking permission."
+  },
+  {
+    "id": "http_002",
+    "question": "Which HTTP method is defined as both *safe* and *idempotent*?",
+    "choices": [
+      "POST",
+      "PATCH",
+      "GET",
+      "CONNECT"
+    ],
+    "answer": 2,
+    "explanation": "`GET` retrieves data without side effects (safe) and repeating it produces the same state (idempotent)."
+  },
+  {
+    "id": "http_003",
+    "question": "What does HTTP status code `429` signify?",
+    "choices": [
+      "Payload Too Large",
+      "Too Many Requests (rate limited)",
+      "Unprocessable Entity",
+      "Gateway Timeout"
+    ],
+    "answer": 1,
+    "explanation": "`429 Too Many Requests` tells the client it has exceeded the API's rate limit."
+  },
+  {
+    "id": "http_004",
+    "question": "Which HTTP header tells the server what media types the client can understand in the response?",
+    "choices": [
+      "Content-Type",
+      "Accept",
+      "Authorization",
+      "Cache-Control"
+    ],
+    "answer": 1,
+    "explanation": "`Accept` specifies desired response formats (e.g., `application/json`), while `Content-Type` describes the body being sent."
+  },
+  {
+    "id": "http_005",
+    "question": "What is the key difference between `PUT` and `PATCH` in RESTful APIs?",
+    "choices": [
+      "PUT is encrypted; PATCH is plaintext",
+      "PUT replaces the entire target resource; PATCH applies a partial modification",
+      "PATCH is cacheable by default; PUT is not",
+      "PUT only works with XML"
+    ],
+    "answer": 1,
+    "explanation": "`PUT` sends a complete replacement representation, whereas `PATCH` sends a diff or partial set of fields to update."
+  }
+]
