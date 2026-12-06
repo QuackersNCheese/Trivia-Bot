@@ -51,22 +51,14 @@ def select_next_question(
     pool: list[dict[str, Any]],
     user_history: dict[str, dict[str, int]],
 ) -> dict[str, Any] | None:
-    """Pick a question while avoiding repeats.
-
-    Priority order:
-    1. Questions never asked to this user (`times_asked == 0`).
-    2. Questions answered correctly 0 times (previously missed), lowest `times_asked` first.
-    3. Remaining questions sorted by lowest `times_correct`, then lowest `times_asked`.
-    """
+    """Pick a question while avoiding repeats and shuffle its answer choices."""
     if not pool:
         return None
 
     unseen = [q for q in pool if user_history.get(q["id"], {}).get("times_asked", 0) == 0]
     if unseen:
-        return random.choice(unseen)
+        return _shuffle_choices(random.choice(unseen))
 
-    # All questions in selected topics have been seen at least once:
-    # Find the minimum (times_correct, times_asked) tier and pick randomly from it.
     scored = []
     for q in pool:
         rec = user_history.get(q["id"], {"times_asked": 0, "times_correct": 0})
@@ -74,4 +66,21 @@ def select_next_question(
 
     best_score = min((s[0], s[1]) for s in scored)
     candidates = [q for tc, ta, q in scored if (tc, ta) == best_score]
-    return random.choice(candidates)
+    return _shuffle_choices(random.choice(candidates))
+
+def _shuffle_choices(question: dict[str, Any]) -> dict[str, Any]:
+    """Return a shallow copy of `question` with shuffled choices and updated answer index."""
+    indexed_choices = list(enumerate(question["choices"]))
+    random.shuffle(indexed_choices)
+
+    new_choices = [text for _, text in indexed_choices]
+    new_answer = next(
+        new_idx
+        for new_idx, (orig_idx, _) in enumerate(indexed_choices)
+        if orig_idx == question["answer"]
+    )
+
+    shuffled = dict(question)
+    shuffled["choices"] = new_choices
+    shuffled["answer"] = new_answer
+    return shuffled
