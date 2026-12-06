@@ -25,18 +25,6 @@
   },
   {
     "id": "c_003",
-    "question": "Why must C strings end with a null terminator (`'\\0'`)?",
-    "choices": [
-      "To encrypt the string",
-      "So functions like `strlen()` and `printf()` know where the string ends in memory",
-      "To align structs to 8 bytes",
-      "Because `char` is unsigned"
-    ],
-    "answer": 1,
-    "explanation": "C arrays do not store their length, so `'\\0'` marks the end of a character sequence."
-  },
-  {
-    "id": "c_004",
     "question": "Where are local non-static variables inside a C function typically stored?",
     "choices": [
       "On the heap",
@@ -48,7 +36,7 @@
     "explanation": "Local variables live in the function's stack frame and are automatically reclaimed when the function returns."
   },
   {
-    "id": "c_005",
+    "id": "c_004",
     "question": "What does the `&` operator do when applied to a variable `x` in C?",
     "choices": [
       "Dereferences `x`",

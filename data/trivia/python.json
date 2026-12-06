@@ -34,29 +34,5 @@
     ],
     "answer": 1,
     "explanation": "`zip()` stops as soon as the shortest input iterable is exhausted unless `itertools.zip_longest` is used."
-  },
-  {
-    "id": "python_004",
-    "question": "Why should mutable objects like `[]` not be used as default function arguments?",
-    "choices": [
-      "Python raises a SyntaxError",
-      "The default list is created once at function definition and shared across calls",
-      "Lists cannot be passed by reference",
-      "It forces the function to return None"
-    ],
-    "answer": 1,
-    "explanation": "Default argument values are evaluated once when `def` executes, so mutations persist across subsequent calls."
-  },
-  {
-    "id": "python_005",
-    "question": "What does `asyncio.to_thread(func, *args)` do in Python?",
-    "choices": [
-      "Creates a new OS process",
-      "Runs a blocking synchronous function in a separate thread without blocking the event loop",
-      "Converts a coroutine into a generator",
-      "Locks the GIL permanently"
-    ],
-    "answer": 1,
-    "explanation": "`asyncio.to_thread` offloads blocking I/O or CPU work to the default ThreadPoolExecutor and returns an awaitable."
   }
 ]

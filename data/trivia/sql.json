@@ -37,18 +37,6 @@
   },
   {
     "id": "sql_004",
-    "question": "What is the primary trade-off of adding many indexes to a heavily written SQL table?",
-    "choices": [
-      "SELECT queries become slower",
-      "INSERT, UPDATE, and DELETE operations become slower because indexes must also be updated",
-      "Primary keys stop working",
-      "Transactions lose isolation"
-    ],
-    "answer": 1,
-    "explanation": "Indexes speed up reads (`SELECT`), but every write must maintain the extra B-tree/index structures."
-  },
-  {
-    "id": "sql_005",
     "question": "Which constraint ensures every value in a column is unique and not NULL?",
     "choices": [
       "CHECK",

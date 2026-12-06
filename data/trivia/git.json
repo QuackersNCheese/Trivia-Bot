@@ -25,18 +25,6 @@
   },
   {
     "id": "git_003",
-    "question": "What does `git fetch` do compared to `git pull`?",
-    "choices": [
-      "Downloads remote commits and immediately merges them",
-      "Downloads remote refs and objects without modifying your working tree or current branch",
-      "Deletes stale local branches automatically",
-      "Pushes local tags to origin"
-    ],
-    "answer": 1,
-    "explanation": "`git fetch` updates remote-tracking branches (like `origin/main`) safely without touching your checked-out branch."
-  },
-  {
-    "id": "git_004",
     "question": "Which command moves the current branch's commits onto the tip of `main`?",
     "choices": [
       "git cherry-pick main",
@@ -48,7 +36,7 @@
     "explanation": "`git rebase main` replays your current branch's commits sequentially on top of `main`."
   },
   {
-    "id": "git_005",
+    "id": "git_004",
     "question": "Where does Git store staged changes before they are committed?",
     "choices": [
       "In the reflog",

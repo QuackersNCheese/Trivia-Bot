@@ -39,6 +39,14 @@ def main() -> None:
             choices = item.get("choices")
             if not isinstance(choices, list) or not (2 <= len(choices) <= 4):
                 errors.append(f"{qid}: 'choices' must be a list of 2-4 strings")
+            else:
+                for c_idx, choice in enumerate(choices):
+                    if not isinstance(choice, str) or not choice.strip():
+                        errors.append(f"{qid}: choice {c_idx} must be a non-empty string")
+                    elif len(choice) > 77:
+                        errors.append(
+                            f"{qid}: choice {c_idx} is {len(choice)} chars (max 77 so 'A. ' + choice fits Discord's 80-char button limit)"
+                        )
 
             ans = item.get("answer")
             if not isinstance(ans, int) or not (0 <= ans < len(choices or [])):
