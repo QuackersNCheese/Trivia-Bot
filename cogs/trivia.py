@@ -137,6 +137,7 @@ class TriviaView(discord.ui.View):
             self.question["id"],
             self.question["topic"],
             is_correct,
+            self.player.display_name,
         )
         new_profile = outcome["profile"]
         q_rec = outcome["question_record"]
@@ -228,7 +229,9 @@ class TriviaCog(commands.Cog):
             )
             return
 
-        profile = await asyncio.to_thread(self.db.get_profile, interaction.user.id)
+        profile = await asyncio.to_thread(
+            self.db.get_profile, interaction.user.id, interaction.user.display_name
+        )
         selected_topics = profile.get("selected_topics", config.DEFAULT_TOPICS)
         pool = self.db.get_questions_for_topics(selected_topics)
 
@@ -364,22 +367,53 @@ class TriviaCog(commands.Cog):
             )
             return
 
+        await interaction.response.defer()
+
         embed = discord.Embed(
             title="🏆 Top Mages Leaderboard",
             color=discord.Color.gold(),
         )
         for idx, entry in enumerate(top_players, start=1):
-            uid = entry["user_id"]
             pts = entry.get("points", 0)
             rank_info = get_mage_rank(pts)
-            user = self.bot.get_user(uid)
-            name = user.display_name if user else f"Mage #{uid}"
+            name = await self._resolve_player_name(interaction.guild, entry)
             embed.add_field(
                 name=f"{idx}. {rank_info['emoji']} {name} ({rank_info['title']})",
                 value=f"Arcane Points: **{pts}** | Questions Solved: **{pts}/{entry.get('questions_answered', 0)}**",
                 inline=False,
             )
-        await interaction.response.send_message(embed=embed)
+        await interaction.followup.send(embed=embed)
+
+    async def _resolve_player_name(
+        self,
+        guild: discord.Guild | None,
+        entry: dict[str, Any],
+    ) -> str:
+        uid = entry["user_id"]
+
+        # 1. Check server member cache, then fetch from server if needed
+        if guild is not None:
+            member = guild.get_member(uid)
+            if member is None:
+                try:
+                    member = await guild.fetch_member(uid)
+                except discord.HTTPException:
+                    member = None
+            if member is not None:
+                return member.display_name
+
+        # 2. Check global user cache, then fetch from Discord API
+        user = self.bot.get_user(uid)
+        if user is None:
+            try:
+                user = await self.bot.fetch_user(uid)
+            except discord.HTTPException:
+                user = None
+        if user is not None:
+            return user.display_name
+
+        # 3. Fall back to the name saved in data/profiles/<user_id>.json
+        return entry.get("display_name") or f"Mage #{uid}"
 
 
 async def setup(bot: commands.Bot) -> None:

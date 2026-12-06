@@ -85,9 +85,10 @@ class JsonDatabase:
     def _profile_path(self, user_id: int) -> Path:
         return self.profiles_dir / f"{user_id}.json"
 
-    def _default_profile(self, user_id: int) -> dict[str, Any]:
+    def _default_profile(self, user_id: int, display_name: str | None = None) -> dict[str, Any]:
         return {
             "user_id": user_id,
+            "display_name": display_name,
             "points": 0,
             "questions_answered": 0,
             "selected_topics": list(config.DEFAULT_TOPICS),
@@ -96,17 +97,19 @@ class JsonDatabase:
             },
         }
 
-    def get_profile(self, user_id: int) -> dict[str, Any]:
+    def get_profile(self, user_id: int, display_name: str | None = None) -> dict[str, Any]:
         with self._lock:
             path = self._profile_path(user_id)
             profile = self._read_json(path, None)
             if profile is None:
-                profile = self._default_profile(user_id)
+                profile = self._default_profile(user_id, display_name=display_name)
                 self._write_json(path, profile)
                 return profile
 
-            # Backfill any newly added topics cleanly
             changed = False
+            if display_name and profile.get("display_name") != display_name:
+                profile["display_name"] = display_name
+                changed = True
             if "selected_topics" not in profile or not profile["selected_topics"]:
                 profile["selected_topics"] = list(config.DEFAULT_TOPICS)
                 changed = True
@@ -157,6 +160,7 @@ class JsonDatabase:
         question_id: str,
         topic: str,
         is_correct: bool,
+        display_name: str | None = None,
     ) -> dict[str, Any]:
         """Record attempt in question_history.json and update player profile points."""
         with self._lock:
@@ -174,7 +178,11 @@ class JsonDatabase:
 
             # 2. Update individual player profile JSON
             profile_path = self._profile_path(user_id)
-            profile = self._read_json(profile_path, None) or self._default_profile(user_id)
+            profile = self._read_json(profile_path, None) or self._default_profile(
+                user_id, display_name=display_name
+            )
+            if display_name:
+                profile["display_name"] = display_name
             profile["questions_answered"] = profile.get("questions_answered", 0) + 1
             if is_correct:
                 profile["points"] = profile.get("points", 0) + 1
