@@ -34,5 +34,317 @@
     ],
     "answer": 1,
     "explanation": "`zip()` stops as soon as the shortest input iterable is exhausted unless `itertools.zip_longest` is used."
+  },
+  {
+    "id": "python_004",
+    "question": "What distinguishes a logic error from a syntax error in Python?",
+    "choices": [
+      "The code is valid and runs, but produces unexpected results",
+      "The Python interpreter refuses to start the program",
+      "The code violates Python's punctuation and structure rules",
+      "The program automatically deletes invalid variables"
+    ],
+    "answer": 0,
+    "explanation": "Syntax errors break language grammar rules before execution, whereas logic errors run cleanly but do the wrong thing."
+  },
+  {
+    "id": "python_005",
+    "question": "Which domain is Python NOT commonly used for in the software industry?",
+    "choices": [
+      "Frontend browser interfaces and desktop GUIs",
+      "Backend web servers",
+      "Machine learning and data science",
+      "DevOps, cloud engineering, and automation scripts"
+    ],
+    "answer": 0,
+    "explanation": "While possible, Python is rarely used for frontend web apps or graphical user interfaces compared to backend, ML, and scripting."
+  },
+  {
+    "id": "python_006",
+    "question": "In Python variable assignment `player_health = 1000`, which side holds the variable name?",
+    "choices": [
+      "The left side of the `=` operator",
+      "The right side of the `=` operator",
+      "Inside parentheses after `1000`",
+      "Either side works identically"
+    ],
+    "answer": 0,
+    "explanation": "In Python, the variable name always goes on the left of `=` and the value being assigned goes on the right."
+  },
+  {
+    "id": "python_007",
+    "question": "What does `(5 + 7 + 9) / 3` evaluate to in Python 3?",
+    "choices": [
+      "7.0",
+      "7",
+      "15",
+      "21"
+    ],
+    "answer": 0,
+    "explanation": "Standard division (`/`) in Python 3 always returns a floating-point number (`7.0`), even when evenly divisible."
+  },
+  {
+    "id": "python_008",
+    "question": "If `player_health = 100` and `poison_damage = -10`, what does `player_health + poison_damage` yield?",
+    "choices": [
+      "90",
+      "110",
+      "-90",
+      "Raises a TypeError"
+    ],
+    "answer": 0,
+    "explanation": "Adding a negative number (`-10`) reduces `100` to `90`."
+  },
+  {
+    "id": "python_009",
+    "question": "Which character starts a single-line comment that the Python interpreter ignores?",
+    "choices": [
+      "#",
+      "//",
+      "--",
+      "/*"
+    ],
+    "answer": 0,
+    "explanation": "Python uses `#` for single-line comments and triple quotes (`\"\"\"`) for multi-line docstrings/comments."
+  },
+  {
+    "id": "python_010",
+    "question": "Which variable naming convention is recommended for Python variables?",
+    "choices": [
+      "snake_case (e.g., num_new_users)",
+      "camelCase (e.g., numNewUsers)",
+      "PascalCase (e.g., NumNewUsers)",
+      "nocasing (e.g., numnewusers)"
+    ],
+    "answer": 0,
+    "explanation": "PEP 8 and Guido van Rossum recommend `snake_case` (all lowercase words separated by underscores) for Python variable names."
+  },
+  {
+    "id": "python_011",
+    "question": "What is the data type of `player_has_magic = \"True\"` in Python?",
+    "choices": [
+      "str",
+      "bool",
+      "int",
+      "NoneType"
+    ],
+    "answer": 0,
+    "explanation": "Wrapping `True` in quotes turns it into a string (`str`); an actual Boolean (`bool`) is written without quotes as `True`."
+  },
+  {
+    "id": "python_012",
+    "question": "What does `f\"You have {num_bananas} bananas\"` print when `num_bananas = 10`?",
+    "choices": [
+      "You have 10 bananas",
+      "You have {num_bananas} bananas",
+      "fYou have 10 bananas",
+      "Raises a SyntaxError"
+    ],
+    "answer": 0,
+    "explanation": "Prefixing a string with `f` creates an f-string, interpolating expressions inside `{}` directly into the resulting string."
+  },
+  {
+    "id": "python_013",
+    "question": "Which statement about `None` in Python is true?",
+    "choices": [
+      "None represents the absence of value and is not equal to 0, False, or \"None\"",
+      "None is identical to the string \"None\"",
+      "None and 0 have the exact same type and value",
+      "Variables set to None cannot be reassigned later"
+    ],
+    "answer": 0,
+    "explanation": "`None` is the sole value of `NoneType`, representing an empty/unset value distinct from `0`, `False`, `\"\"`, or `\"None\"`."
+  },
+  {
+    "id": "python_014",
+    "question": "What happens when you print `\"None\"` vs `None` in Python?",
+    "choices": [
+      "Both print None, so `type()` is needed to distinguish str from NoneType",
+      "`None` prints nothing at all while `\"None\"` prints None",
+      "Printing `None` raises a TypeError",
+      "`\"None\"` evaluates to False while `None` evaluates to True"
+    ],
+    "answer": 0,
+    "explanation": "Both `print(\"None\")` and `print(None)` display `None` in the console, even though one is a `str` and the other is `NoneType`."
+  },
+  {
+    "id": "python_015",
+    "question": "Why is Python considered a dynamically typed language?",
+    "choices": [
+      "A variable can hold any type and be reassigned to a different type at runtime",
+      "Variables cannot change their data type once first declared",
+      "All variable types must be explicitly declared before compilation",
+      "Python only supports numeric and string types"
+    ],
+    "answer": 0,
+    "explanation": "Dynamic typing allows reassigning a variable like `speed = 5` to `speed = \"five\"`, though creating a separate variable is cleaner."
+  },
+  {
+    "id": "python_016",
+    "question": "What does the `+` operator do when applied to two strings in Python?",
+    "choices": [
+      "Concatenates (joins) them end-to-end into a single string",
+      "Adds their character counts together as an integer",
+      "Automatically inserts a space between the two strings",
+      "Raises a TypeError unless converted to lists"
+    ],
+    "answer": 0,
+    "explanation": "Using `+` on strings performs concatenation without adding spaces automatically, though f-strings are generally preferred."
+  },
+  {
+    "id": "python_017",
+    "question": "How many variables can be declared on a single line in Python (e.g., `a, b = 1, 2`)?",
+    "choices": [
+      "No limit, as long as the number of variables and values match",
+      "At most 2 variables per line",
+      "At most 10 variables per line",
+      "Only 1 variable per line is valid syntax"
+    ],
+    "answer": 0,
+    "explanation": "Python allows multi-variable assignment with any number of comma-separated variables, best used for closely related values."
+  },
+  {
+    "id": "python_018",
+    "question": "Which keyword is used to define a new function in Python?",
+    "choices": [
+      "def",
+      "func",
+      "function",
+      "define"
+    ],
+    "answer": 0,
+    "explanation": "Python uses `def` followed by the function name, parentheses for parameters, and a colon."
+  },
+  {
+    "id": "python_019",
+    "question": "How does Python determine which lines of code belong inside a function's body?",
+    "choices": [
+      "The lines are indented after the colon (`:`)",
+      "The lines are wrapped in curly braces `{}`",
+      "The lines end with a semicolon `;`",
+      "The lines start with a `#` symbol"
+    ],
+    "answer": 0,
+    "explanation": "Python uses indentation after the `:` in the `def` header to group statements into the function body."
+  },
+  {
+    "id": "python_020",
+    "question": "When Python encounters a `def` statement during execution, what happens immediately?",
+    "choices": [
+      "The function is stored for later use, and its body does not run yet",
+      "The function body executes immediately once",
+      "Python prompts the user for parameter values",
+      "The function is deleted after the next line runs"
+    ],
+    "answer": 0,
+    "explanation": "Defining a function registers it in memory; the indented body only runs when the function is called."
+  },
+  {
+    "id": "python_021",
+    "question": "In `def area_of_circle(r): ... area = area_of_circle(5)`, what happens when `return` executes?",
+    "choices": [
+      "The function exits and the call expression evaluates to the returned value",
+      "The returned value is automatically printed to the console",
+      "The variable `r` stays permanently set to `5` globally",
+      "The function restarts from its first line"
+    ],
+    "answer": 0,
+    "explanation": "`return` sends the output value back to the caller so `area_of_circle(5)` evaluates to `78.5` and can be stored in `area`."
+  },
+  {
+    "id": "python_022",
+    "question": "When calling `def subtract(a, b): return a - b` with `subtract(5, 3)`, how are arguments matched?",
+    "choices": [
+      "By position: `a` receives `5` and `b` receives `3`",
+      "By value size: the larger number always goes to `a`",
+      "Alphabetically based on argument variable names",
+      "Both `a` and `b` receive `(5, 3)` as a tuple"
+    ],
+    "answer": 0,
+    "explanation": "Positional arguments map left-to-right to the function's parameters in order."
+  },
+  {
+    "id": "python_023",
+    "question": "What does the `pass` statement do inside a function stub like `def triple_attack(a, b, c): pass`?",
+    "choices": [
+      "Acts as a no-op placeholder so an empty block doesn't raise a SyntaxError",
+      "Skips the entire program and exits cleanly",
+      "Returns `0` automatically from the function",
+      "Passes all parameters to the next function in the file"
+    ],
+    "answer": 0,
+    "explanation": "`pass` is a null operation placeholder used when Python syntax requires an indented block that isn't implemented yet."
+  },
+  {
+    "id": "python_024",
+    "question": "If a function calls `print(\"hello\")` without a `return` statement, what does calling it return?",
+    "choices": [
+      "None",
+      "\"hello\"",
+      "True",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "`print()` writes text to the console and returns `None`; functions without an explicit `return` also return `None`."
+  },
+  {
+    "id": "python_025",
+    "question": "What happens to code inside a function placed after a `return` statement executes?",
+    "choices": [
+      "It's never reached because `return` immediately ends the function's execution",
+      "It runs right after the caller receives the return value",
+      "It runs only if the returned value is `None`",
+      "Python raises a SyntaxError before running the file"
+    ],
+    "answer": 0,
+    "explanation": "Executing `return` immediately exits the current function and hands control back to the caller."
+  },
+  {
+    "id": "python_026",
+    "question": "What error does Python raise if you call `main()` on line 1 before `def main():` on line 3?",
+    "choices": [
+      "NameError: name 'main' is not defined",
+      "SyntaxError: unexpected function call",
+      "IndentationError: expected an indented block",
+      "TypeError: 'NoneType' object is not callable"
+    ],
+    "answer": 0,
+    "explanation": "Python executes top-to-bottom, so calling a function before its `def` statement has executed raises a `NameError`."
+  },
+  {
+    "id": "python_027",
+    "question": "Why must a function be defined before it is called in Python?",
+    "choices": [
+      "Python executes top-to-bottom, so the function doesn't exist until `def` runs",
+      "Python compiles functions in reverse alphabetical order",
+      "Functions can only be called once per file",
+      "Calling a function deletes its definition from memory"
+    ],
+    "answer": 0,
+    "explanation": "Just like variables, function names are bound at runtime when Python reads their `def` statement from top to bottom."
+  },
+  {
+    "id": "python_028",
+    "question": "Why can `main()` call `add_armor()` even if `def add_armor():` appears below `def main():`?",
+    "choices": [
+      "`main()` isn't actually called until the bottom of the file, after all `def`s",
+      "`main` is a reserved keyword that Python always runs last",
+      "Functions inside a file can call each other even before any `def` runs",
+      "Python automatically sorts all `def` blocks alphabetically before running"
+    ],
+    "answer": 0,
+    "explanation": "When `def main():` is read, its body is stored without running; by the time `main()` is called at the end, all helper functions are defined."
+  },
+  {
+    "id": "python_029",
+    "question": "What is the conventional name for the entry-point function called at the end of a Python script?",
+    "choices": [
+      "main",
+      "start",
+      "init",
+      "entry"
+    ],
+    "answer": 0,
+    "explanation": "Defining helper functions first and calling `main()` at the bottom ensures every function is defined before execution begins."
   }
 ]
